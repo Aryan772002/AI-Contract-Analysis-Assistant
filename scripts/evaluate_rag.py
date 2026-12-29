@@ -84,7 +84,15 @@ def evaluate_grounding(cases: list[dict]) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--semantic", action="store_true", help="use optional embeddings + FAISS when installed")
+    retrieval = parser.add_mutually_exclusive_group()
+    retrieval.add_argument(
+        "--semantic", dest="semantic", action="store_true", default=True,
+        help="evaluate sentence embeddings + Chroma (default; reports lexical fallback if unavailable)",
+    )
+    retrieval.add_argument(
+        "--tfidf", dest="semantic", action="store_false",
+        help="evaluate the lexical baseline instead of vector search",
+    )
     parser.add_argument("--json", action="store_true", help="print machine-readable JSON")
     args = parser.parse_args()
 
