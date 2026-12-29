@@ -15,6 +15,12 @@
       "expected": "supported"
     },
     {
+      "name": "supported with fullwidth page citation",
+      "answer": "The monthly service fee is USD 2,500 per month. 【Page 2】",
+      "sources": [{"page_number": 2, "excerpt": "The Client will pay a service fee of USD 2,500 per month."}],
+      "expected": "supported"
+    },
+    {
       "name": "changed payment deadline",
       "answer": "Payment is due within 30 days. [Page 2]",
       "sources": [{"page_number": 2, "excerpt": "Payment is due within fifteen (15) calendar days after the invoice date."}],
