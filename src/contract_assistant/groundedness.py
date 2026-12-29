@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import re
 
-_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?!\[\s*page\s+\d+\s*\])|\n+", re.IGNORECASE)
+_SENTENCE_RE = re.compile(
+    r"(?<=[.!?])\s+(?![\[【]\s*page\s+\d+\s*[\]】])|\n+", re.IGNORECASE
+)
 _TOKEN_RE = re.compile(r"\b[a-z0-9]+(?:'[a-z0-9]+)?\b", re.IGNORECASE)
-_CITATION_RE = re.compile(r"\[\s*page\s+(\d+)\s*\]", re.IGNORECASE)
+_CITATION_RE = re.compile(r"[\[【]\s*page\s+(\d+)\s*[\]】]", re.IGNORECASE)
 _NUMBER_RE = re.compile(r"(?<!\w)\d+(?:\.\d+)?%?(?!\w)")
 _STOP_WORDS = set("""a an and are as at be been being by can could did do does for from
 had has have he her here hers him his how i if in into is it its may me might must
