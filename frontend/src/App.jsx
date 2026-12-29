@@ -182,8 +182,19 @@ export default function App() {
           </button>
           {qaError && <div className="notice error" role="alert">{qaError}</div>}
           {qaResult && <div className="qa-result" aria-live="polite">
-            <p className="retrieval-note">Retrieval: {qaResult.retrieval_method === 'faiss' ? 'semantic embeddings · FAISS' : 'keyword similarity · compatibility fallback'}</p>
+            <p className="retrieval-note">Retrieval: {qaResult.retrieval_method === 'chroma' ? 'sentence embeddings · Chroma vector search' : 'TF-IDF · local fallback'}{qaResult.model ? ` · ${qaResult.model}` : ''}</p>
             <p className="qa-answer">{qaResult.answer}</p>
+            {qaResult.grounding && <div className={`grounding-panel ${qaResult.grounding.status}`}>
+              <div className="grounding-heading"><h3>Evidence check</h3><span className={'grounding-status ' + qaResult.grounding.status}>{qaResult.grounding.status.replaceAll('_', ' ')}</span></div>
+              <p className="grounding-summary">{qaResult.grounding.summary}</p>
+              {qaResult.grounding.claims?.length > 0 && <ul className="grounding-claims">
+                {qaResult.grounding.claims.map((claim, index) => <li key={index}>
+                  <span className={'grounding-verdict ' + claim.verdict}>{claim.verdict.replaceAll('_', ' ')}</span>
+                  <div><p>{claim.claim}</p><small>{claim.note} · {Math.round(claim.coverage * 100)}% term overlap</small></div>
+                </li>)}
+              </ul>}
+              <p className="grounding-method">{qaResult.grounding.method}</p>
+            </div>}
             {qaResult.sources?.length > 0 && <div className="qa-sources"><h3>Retrieved sources</h3>{qaResult.sources.map((source) => <article className="qa-source" key={source.chunk_id}><div><b>Page {source.page_number}</b><span>Chunk {source.chunk_id} · relevance {source.relevance}</span></div><p>{source.excerpt}</p></article>)}</div>}
             <p className="summary-caveat">AI-generated answer. Check the cited page in the original document.</p>
           </div>}
