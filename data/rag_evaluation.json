@@ -1,0 +1,42 @@
+{
+  "retrieval_cases": [
+    {"question": "Who are the provider and client?", "relevant_pages": [1]},
+    {"question": "What services will the provider deliver?", "relevant_pages": [1]},
+    {"question": "What is the monthly service fee?", "relevant_pages": [2]},
+    {"question": "When is an invoice due for payment?", "relevant_pages": [2]},
+    {"question": "How much notice is required to terminate?", "relevant_pages": [3]},
+    {"question": "How should confidential information be protected?", "relevant_pages": [3]}
+  ],
+  "grounding_cases": [
+    {
+      "name": "supported with a page citation",
+      "answer": "The monthly service fee is USD 2,500. [Page 2]",
+      "sources": [{"page_number": 2, "excerpt": "The Client will pay a service fee of USD 2,500 per month."}],
+      "expected": "supported"
+    },
+    {
+      "name": "changed payment deadline",
+      "answer": "Payment is due within 30 days. [Page 2]",
+      "sources": [{"page_number": 2, "excerpt": "Payment is due within fifteen (15) calendar days after the invoice date."}],
+      "expected": "detail_mismatch"
+    },
+    {
+      "name": "missing citation",
+      "answer": "Payment is due within fifteen calendar days.",
+      "sources": [{"page_number": 2, "excerpt": "Payment is due within fifteen (15) calendar days after the invoice date."}],
+      "expected": "citation_missing"
+    },
+    {
+      "name": "citation points to an unretrieved page",
+      "answer": "The agreement requires written notice to terminate. [Page 4]",
+      "sources": [{"page_number": 3, "excerpt": "Either party may terminate this Agreement by giving thirty (30) days' written notice."}],
+      "expected": "citation_not_retrieved"
+    },
+    {
+      "name": "unsupported assertion",
+      "answer": "The agreement includes free worldwide shipping. [Page 2]",
+      "sources": [{"page_number": 2, "excerpt": "The Client will pay a service fee of USD 2,500 per month."}],
+      "expected": "unsupported"
+    }
+  ]
+}
